@@ -1,45 +1,67 @@
-# 📚 Aplikasi Manajemen Perpustakaan
+# Aplikasi Manajemen Perpustakaan
 
-Aplikasi web manajemen perpustakaan berbasis **Laravel 11** dan **Livewire 3** untuk mengelola data admin, anggota (member), kategori, katalog buku, peminjaman, hingga pengembalian buku beserta perhitungan denda otomatis.
+Aplikasi web manajemen perpustakaan berbasis **Laravel 11**, **Livewire 3**, dan **Bootstrap 4.5** untuk mengelola admin, member, kategori, katalog buku, peminjaman, serta pengembalian buku dengan denda otomatis.
 
-## ✨ Fitur Utama
+## Fitur Utama
 
-- **Dashboard Ringkasan**  
-  Menampilkan jumlah total anggota (`member`), buku, peminjaman aktif, dan riwayat pengembalian secara *real-time*.
-- **Autentikasi Admin**  
-  Sistem login dan logout menggunakan autentikasi Laravel dengan proteksi *middleware* `auth` pada seluruh halaman pengelolaan, serta dukungan *seeder* akun admin default.
-- **Kelola Data Admin / Staff**  
-  CRUD data pengelola aplikasi (`jenis: admin`) lengkap dengan validasi form, *pagination*, pencarian *real-time* berdasarkan nama/email, pembaruan kata sandi opsional, dan *soft delete*.
-- **Kelola Data Member**  
-  CRUD data anggota perpustakaan (`jenis: member`) mencakup nama lengkap, alamat, nomor telepon, dan email tanpa memerlukan kata sandi.
-- **Kelola Data Kategori & Buku**  
-  Manajemen kategori buku (nama dan deskripsi) serta katalog buku (judul, kategori, penulis, penerbit, ISBN, tahun terbit, dan jumlah stok) menggunakan relasi *one-to-many* (`belongsTo`).
-- **Manajemen Peminjaman Buku**  
-  Pencatatan transaksi peminjaman buku oleh anggota dengan penentuan tanggal pengembalian otomatis **7 hari** sejak tanggal pinjam dan status transaksi (`pinjam` / `kembali`).
-- **Pengembalian Buku & Denda Otomatis**  
-  Memproses pengembalian buku yang sedang dipinjam, menghitung selisih hari keterlambatan secara otomatis, menetapkan denda **Rp1.000/hari** jika terlambat, memperbarui status pinjaman menjadi `kembali`, serta menampilkan riwayat pengembalian.
+- **Autentikasi & Dual Layout:** Login/logout dengan proteksi middleware `auth`, memisahkan layout login (`login.blade.php`) dan dashboard (`app.blade.php`).
+- **Dashboard Ringkasan:** Statistik *real-time* jumlah member, buku, peminjaman aktif, dan buku yang sudah dikembalikan.
+- **Kelola Admin & Member:** CRUD berbasis modal, validasi Bahasa Indonesia, pencarian *real-time*, pagination Bootstrap (10 data), dan *soft delete*. Menggunakan satu tabel `users` (`jenis`: `admin` | `member`).
+- **Kelola Kategori & Buku:** CRUD kategori (`nama`, `deskripsi`) dan buku (`judul`, `kategori_id`, `penulis`, `penerbit`, `isbn`, `tahun`, `jumlah`) dengan relasi *one-to-many*.
+- **Peminjaman & Pengembalian:** Tanggal kembali otomatis **+7 hari**, pengecekan keterlambatan otomatis, denda **Rp1.000/hari**, pembaruan status ke `kembali`, dan riwayat pengembalian.
 
-## 🛠️ Teknologi yang Digunakan
+## Tech Stack
 
-- **Framework Backend:** Laravel 11
-- **Full-stack Interaktif:** Livewire 3 (dengan *layout templating* & modal)
-- **Antarmuka (UI):** Bootstrap 4.5
-- **Database:** SQLite (default Laravel 11, kompatibel dengan MySQL/MariaDB)
-- **Environment Pengembangan:** Laravel Herd / Composer & PHP 8.3
+- Laravel 11 & Livewire 3 (`withPagination`, `withoutUrlPagination`)
+- Bootstrap 4.5
+- SQLite (default) atau MySQL/MariaDB
+- PHP 8.3+, Composer, Laravel Herd / Artisan Serve
 
-## 🗄️ Struktur Entitas Database
+## Struktur Database (Soft Deletes)
 
-Proyek ini terdiri dari 5 tabel utama dengan dukungan **Soft Deletes**:
+- **`users`:** `id`, `nama`, `alamat`, `telepon`, `email` (unique), `password` (nullable, khusus admin), `jenis` (`admin` | `member`)
+- **`kategoris`:** `id`, `nama`, `deskripsi`
+- **`bukus`:** `id`, `kategori_id` (FK), `judul`, `penulis`, `penerbit`, `isbn`, `tahun`, `jumlah`
+- **`pinjams`:** `id`, `user_id` (FK), `buku_id` (FK), `tgl_pinjam`, `tgl_kembali`, `status` (`pinjam` | `kembali`)
+- **`pengembalians`:** `id`, `pinjam_id` (FK), `tgl_kembali`, `denda`
 
-1. `users` — Menyimpan data admin dan member (`nama`, `alamat`, `telepon`, `email`, `password` *nullable*, `jenis`: `admin` | `member`).
-2. `kategoris` — Menyimpan kategori buku (`nama`, `deskripsi`).
-3. `bukus` — Menyimpan data buku (`kategori_id`, `judul`, `penulis`, `penerbit`, `isbn`, `tahun`, `jumlah`).
-4. `pinjams` — Menyimpan transaksi peminjaman (`user_id`, `buku_id`, `tgl_pinjam`, `tgl_kembali`, `status`: `pinjam` | `kembali`).
-5. `pengembalians` — Menyimpan transaksi & riwayat pengembalian (`pinjam_id`, `tgl_kembali`, `denda`).
+## Prasyarat
 
-## 🚀 Instalasi Singkat
+- PHP >= 8.2 / 8.3
+- Composer
+- SQLite3 (default) atau MySQL/MariaDB
+- *(Opsional)* Laravel Herd / Laragon / XAMPP
+
+## Langkah Instalasi
 
 1. **Clone repositori**
    ```bash
    git clone <url-repositori-anda>
    cd <nama-folder-proyek>
+   ```
+2. **Install dependensi**
+   ```bash
+   composer install
+   ```
+3. **Salin file `.env` & generate key**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+4. **Siapkan database**
+   - **SQLite (default):** Pastikan file `database/database.sqlite` ada, atau jalankan `touch database/database.sqlite`.
+   - **MySQL/MariaDB:** Ubah `DB_CONNECTION=mysql`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di file `.env`.
+5. **Jalankan migrasi & seeder admin**
+   ```bash
+   php artisan migrate
+   php artisan db:seed --class=UserSeeder
+   ```
+   > Gunakan `--class=UserSeeder` agar tidak menjalankan `DatabaseSeeder` bawaan Laravel yang masih memakai kolom `name` (proyek ini memakai `nama`).
+6. **Jalankan aplikasi**
+   - Via **Laravel Herd:** buka `http://<nama-folder-proyek>.test`
+   - Via **Artisan:** jalankan `php artisan serve` lalu buka `http://127.0.0.1:8000`
+
+## Akun Default (Admin)
+
+- **Email:** `admin@email.com`
+- **Password:** `admin@123`
