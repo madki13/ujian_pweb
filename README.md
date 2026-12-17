@@ -63,5 +63,5 @@ Aplikasi web manajemen perpustakaan berbasis **Laravel 11**, **Livewire 3**, dan
 
 ## Akun Default (Admin)
 
-- **Email:** `admin@email.com`
+- **Email:** `admin@gmail.com`
 - **Password:** `admin@123`
