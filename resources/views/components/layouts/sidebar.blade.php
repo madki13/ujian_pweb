@@ -8,13 +8,13 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-white" href="#members">
+                            <a class="nav-link text-white" href="{{route('member')}}">
                                 <span data-feather="users"></span>
                                 Manage Members
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-white" href="#books">
+                            <a class="nav-link text-white" href="{{route('buku')}}">
                                 <span data-feather="book"></span>
                                 Manage Books
                             </a>
@@ -32,13 +32,13 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-white" href="#categories">
+                            <a class="nav-link text-white" href="{{route('kategori')}}">
                                 <span data-feather="tag"></span>
                                 Manage Categories
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-white" href="#staff">
+                            <a class="nav-link text-white" href="{{route('user')}}">
                                 <span data-feather="user"></span>
                                 Manage Staff
                             </a>
