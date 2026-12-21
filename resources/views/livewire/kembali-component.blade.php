@@ -45,6 +45,43 @@
             </div>
         </div>
     </div>
+    <div class="card">
+        <div class="card-header">
+            Buku Yang Sudah Dikembalikan
+        </div>
+        <div class="card-body">
+        @if (session()->has('success'))
+            <div class="alert alert-success" role="alert">
+                {{session('success')}}
+            </div>
+        @endif
+        <input type="text" wire:model.live="cari" class="form-control w-50" placeholder="Cari.....">
+        <div class="table-responsive">
+        <table class="table">
+                <thead>
+                        <tr>
+                            <th scope="col">No</th>
+                            <th scope="col">ID Pinjam</th>
+                            <th scope="col">Tanggal Kembali</th>
+                            <th scope="col">Denda</th>
+                        </tr>
+                </thead>
+                <tbody>
+                    @foreach ($pengembalian as $data)
+                        <tr>
+                            <th scope="row">{{ $loop->iteration }}</th>
+                            <td>{{ $data->pinjam_id }}</td>
+                            <td>{{ $data->tgl_kembali }}</td>
+                            <td>{{ $data->denda }}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+                {{$pinjam->links()}}
+            </div>
+        </div>
+    </div>
+
     <div wire:ignore.self class="modal fade" id="pilih" tabindex="-1" aria-labelledby="addPageLabel" aria-hidden="true">
     <div class="modal-dialog">
     <div class="modal-content">
@@ -56,35 +93,70 @@
         </div>
         <div class="modal-body">
             <div class="row mb-3">
-                <div class="col-md-3">
+                <div class="col-md-4">
                     Judul Buku 
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-8">
                     :  {{ $judul }}
                 </div>
             </div>
             <div class="row mb-3">
-                <div class="col-md-3">
+                <div class="col-md-4">
                     Member 
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-8">
                     :  {{ $member }}
                 </div>
             </div>
             <div class="row mb-3">
-                <div class="col-md-3">
+                <div class="col-md-4">
                     Tanggal Kembali 
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-8">
                     :  {{ $tglkembali }}
                 </div>
             </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    Tanggal Hari Ini 
+                </div>
+                <div class="col-md-8">
+                    :  {{ date('Y-m-d') }}
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    Denda 
+                </div>
+                <div class="col-md-8">
+                    :  @if($this->status == true)
+                        Ya
+                    @else
+                        Tidak
+                    @endif
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    Lama Terlambat
+                </div>
+                <div class="col-md-8">
+                    :  {{ $lama }} Hari
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    Total Denda
+                </div>
+                <div class="col-md-8">
+                    :  Rp. {{ $lama * 1000 }}
+                </div>
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
             <button type="button" wire:click="store" class="btn btn-primary">Save</button>
         </div>
-            </div>
-        </div>
     </div>
-</div>
+    </div>
+    </div>
+</div> 
